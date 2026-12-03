@@ -1,261 +1,592 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="vCgcbZuQIWJE3gtvSDtaE4towz1wpV_ffRwyDOiMmKA">
 
-<title>PRICEPILOT - Smart Shopping</title>
-
-<meta name="google-site-verification" content="vCgcbZuQIWJE3gtvSDtaE4towz1wpV_ffRwyDOiMmKA" />
-
-<meta name="description" content="PRICEPILOT helps you search and compare products across Amazon, Flipkart, Myntra and Meesho.">
+<title>PRICEPILOT - Smart Shopping Search</title>
+<meta name="description" content="Search products across Amazon, Flipkart, Myntra and Meesho with PRICEPILOT.">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  padding: 16px;
   font-family: Arial, sans-serif;
-  background: #f1f5fb;
+  background: #f3f6fc;
   color: #172033;
 }
 
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
 header {
-  background: #155eef;
-  color: white;
   text-align: center;
-  padding: 32px 15px;
+  padding: 22px 10px;
 }
 
 header h1 {
-  margin: 0;
-  font-size: 34px;
-  letter-spacing: 1px;
+  color: #155eef;
+  font-size: 38px;
+  margin: 0 0 8px;
 }
 
-header p {
-  margin-bottom: 0;
-}
+header p { color: #667085; }
 
-main {
-  max-width: 800px;
-  margin: auto;
-  padding: 25px 15px;
-  text-align: center;
-}
-
-.search-box {
+.panel {
   background: white;
-  padding: 22px;
+  padding: 20px;
   border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  margin-bottom: 18px;
+  box-shadow: 0 3px 14px rgba(0,0,0,.06);
+}
+
+h2 {
+  color: #155eef;
+  font-size: 21px;
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field { min-width: 0; }
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 7px;
 }
 
 input, select {
   width: 100%;
-  padding: 14px;
-  margin: 10px 0;
-  border: 1px solid #ccd3df;
+  padding: 12px;
+  border: 1px solid #d0d5dd;
   border-radius: 8px;
-  font-size: 16px;
   background: white;
+  font-size: 15px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #84adff;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.platform-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.platform-option input {
+  width: auto;
+  margin: 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 10px;
-  border: 0;
+  border: none;
+  padding: 14px 20px;
   border-radius: 8px;
-  background: #155eef;
-  color: white;
-  font-size: 16px;
   cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
 }
 
-button:hover {
-  background: #104ac4;
-}
-
-#results {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.store {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  text-align: left;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-}
-
-.store h3 {
-  margin-top: 0;
-}
-
-.store a {
-  display: block;
+.search-button {
   background: #155eef;
   color: white;
-  text-align: center;
-  padding: 12px;
-  border-radius: 8px;
+  flex: 1;
+}
+
+.reset-button {
+  background: #eaecf0;
+  color: #344054;
+}
+
+.result-card {
+  padding: 16px;
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-card h3 { margin: 0 0 5px; }
+
+.result-card p {
+  margin: 0;
+  color: #667085;
+  font-size: 13px;
+}
+
+.result-card a {
+  background: #155eef;
+  color: white;
   text-decoration: none;
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-weight: bold;
 }
 
 .note {
-  color: #64748b;
+  color: #667085;
   font-size: 13px;
   line-height: 1.6;
-  margin-top: 22px;
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #64748b;
+#message {
+  color: #b42318;
+  font-weight: bold;
+}
+
+@media(max-width:550px) {
+  .grid { grid-template-columns: 1fr; }
+  header h1 { font-size: 32px; }
+  .panel { padding: 15px; }
+  .result-card { align-items: flex-start; flex-direction: column; }
+  .buttons { flex-direction: column; }
 }
 </style>
 </head>
 
 <body>
+<div class="container">
 
 <header>
   <h1>PRICEPILOT</h1>
-  <p>Find it. Compare it. Save money.</p>
+  <p>Your Smart Shopping Search Engine</p>
 </header>
 
-<main>
+<form id="searchForm">
 
-  <h2>Find the best deal</h2>
-
-  <div class="search-box">
-
-    <form id="searchForm">
-
-      <input
-        id="search"
-        type="search"
-        placeholder="Search products..."
-        required
-      >
-
-      <select id="platform">
-
-        <option value="all">Compare all 4 platforms</option>
-
-        <option value="amazon">Amazon</option>
-
-        <option value="flipkart">Flipkart</option>
-
-        <option value="myntra">Myntra</option>
-
-        <option value="meesho">Meesho</option>
-
-      </select>
-
-      <button type="submit">
-        Search Products
-      </button>
-
-    </form>
-
+<section class="panel">
+  <h2>Search Products</h2>
+  <div class="field">
+    <label for="product">What are you looking for?</label>
+    <input id="product" type="search"
+      placeholder="Example: Headphones, Shoes, Smartphones..."
+      required>
   </div>
+</section>
 
-  <div id="results"></div>
+<section class="panel">
+<h2>Shopping Filters</h2>
 
-  <p class="note">
-    Search products across Amazon, Flipkart, Myntra and Meesho.
-    Prices and availability are provided by the respective retailers.
-    Live price comparison integrations are coming soon.
-  </p>
+<div class="grid">
 
-</main>
+<div class="field">
+<label for="category">Product Category</label>
+<select id="category">
+<option value="">Any category</option>
+<option>Electronics</option>
+<option>Smartphones</option>
+<option>Laptops</option>
+<option>Headphones</option>
+<option>Smartwatches</option>
+<option>Clothing</option>
+<option>Shoes</option>
+<option>Watches</option>
+<option>Beauty and Skincare</option>
+<option>Home Appliances</option>
+<option>Furniture</option>
+<option>Sports and Fitness</option>
+<option>Toys and Games</option>
+<option>Books</option>
+<option>Accessories</option>
+<option>Grocery</option>
+</select>
+</div>
 
-<footer>
-  © 2026 PRICEPILOT. All rights reserved.
-</footer>
+<div class="field">
+<label for="brand">Brand</label>
+<select id="brand">
+<option value="">Any brand</option>
+<option>Apple</option>
+<option>Samsung</option>
+<option>OnePlus</option>
+<option>Xiaomi</option>
+<option>Redmi</option>
+<option>Realme</option>
+<option>Vivo</option>
+<option>Oppo</option>
+<option>Motorola</option>
+<option>Google</option>
+<option>Sony</option>
+<option>JBL</option>
+<option>boAt</option>
+<option>Noise</option>
+<option>HP</option>
+<option>Dell</option>
+<option>Lenovo</option>
+<option>Asus</option>
+<option>Acer</option>
+<option>Nike</option>
+<option>Adidas</option>
+<option>Puma</option>
+<option>Reebok</option>
+<option>Levi's</option>
+<option>H&M</option>
+<option>Zara</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label for="minPrice">Minimum Price (₹)</label>
+<input id="minPrice" type="number" min="0" placeholder="e.g. 500">
+</div>
+
+<div class="field">
+<label for="maxPrice">Maximum Price (₹)</label>
+<input id="maxPrice" type="number" min="0" placeholder="e.g. 5000">
+</div>
+
+<div class="field">
+<label for="rating">Minimum Rating</label>
+<select id="rating">
+<option value="">Any rating</option>
+<option>3 stars and above</option>
+<option>3.5 stars and above</option>
+<option>4 stars and above</option>
+<option>4.5 stars and above</option>
+<option>5 stars</option>
+</select>
+</div>
+
+<div class="field">
+<label for="gender">Gender</label>
+<select id="gender">
+<option value="">Any</option>
+<option>Men</option>
+<option>Women</option>
+<option>Boys</option>
+<option>Girls</option>
+<option>Unisex</option>
+<option>Kids</option>
+</select>
+</div>
+
+<div class="field">
+<label for="colour">Colour</label>
+<select id="colour">
+<option value="">Any colour</option>
+<option>Black</option>
+<option>White</option>
+<option>Blue</option>
+<option>Red</option>
+<option>Green</option>
+<option>Yellow</option>
+<option>Pink</option>
+<option>Purple</option>
+<option>Grey</option>
+<option>Brown</option>
+<option>Orange</option>
+<option>Multicolour</option>
+</select>
+</div>
+
+<div class="field">
+<label for="size">Size</label>
+<select id="size">
+<option value="">Any size</option>
+<option>XS</option>
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+<option>XXL</option>
+<option>3XL</option>
+<option>UK Shoe Size 5</option>
+<option>UK Shoe Size 6</option>
+<option>UK Shoe Size 7</option>
+<option>UK Shoe Size 8</option>
+<option>UK Shoe Size 9</option>
+<option>UK Shoe Size 10</option>
+<option>UK Shoe Size 11</option>
+<option>UK Shoe Size 12</option>
+</select>
+</div>
+
+<div class="field">
+<label for="discount">Minimum Discount</label>
+<select id="discount">
+<option value="">Any discount</option>
+<option value="5">5% or more</option>
+<option value="10">10% or more</option>
+<option value="15">15% or more</option>
+<option value="20">20% or more</option>
+<option value="25">25% or more</option>
+<option value="30">30% or more</option>
+<option value="35">35% or more</option>
+<option value="40">40% or more</option>
+<option value="45">45% or more</option>
+<option value="50">50% or more</option>
+<option value="55">55% or more</option>
+<option value="60">60% or more</option>
+<option value="65">65% or more</option>
+<option value="70">70% or more</option>
+<option value="75">75% or more</option>
+<option value="80">80% or more</option>
+<option value="85">85% or more</option>
+<option value="90">90% or more</option>
+</select>
+</div>
+
+<div class="field">
+<label for="availability">Availability</label>
+<select id="availability">
+<option value="">Any availability</option>
+<option>In stock</option>
+<option>Available now</option>
+</select>
+</div>
+
+<div class="field">
+<label for="delivery">Delivery Preference</label>
+<select id="delivery">
+<option value="">Any delivery</option>
+<option>Free delivery</option>
+<option>Fast delivery</option>
+</select>
+</div>
+
+<div class="field">
+<label for="condition">Product Condition</label>
+<select id="condition">
+<option value="">Any condition</option>
+<option>Brand new</option>
+<option>Refurbished</option>
+<option>Second hand</option>
+</select>
+</div>
+
+<div class="field">
+<label for="sort">Sort Preference</label>
+<select id="sort">
+<option value="">Default sorting</option>
+<option>Lowest price first</option>
+<option>Highest rating first</option>
+<option>Biggest discount first</option>
+</select>
+</div>
+
+</div>
+</section>
+
+<section class="panel">
+<h2>Choose Shopping Platforms</h2>
+
+<div class="platforms">
+<label class="platform-option">
+<input type="checkbox" name="platform" value="Amazon" checked>
+Amazon
+</label>
+
+<label class="platform-option">
+<input type="checkbox" name="platform" value="Flipkart" checked>
+Flipkart
+</label>
+
+<label class="platform-option">
+<input type="checkbox" name="platform" value="Myntra" checked>
+Myntra
+</label>
+
+<label class="platform-option">
+<input type="checkbox" name="platform" value="Meesho" checked>
+Meesho
+</label>
+</div>
+
+<div class="buttons">
+<button type="submit" class="search-button">Search Products</button>
+<button type="reset" class="reset-button">Reset Filters</button>
+</div>
+
+<p id="message"></p>
+</section>
+
+</form>
+
+<section class="panel" id="results" hidden>
+<h2>Shopping Results</h2>
+<p id="filterSummary" class="note"></p>
+<div id="resultCards"></div>
+</section>
+
+<p class="note">
+PRICEPILOT currently opens searches on selected shopping platforms.
+Search filters are added to search terms, but retailer websites may not
+apply every filter. Live prices, ratings, stock and discounts are not
+independently verified yet.
+</p>
+
+</div>
 
 <script>
+const form = document.getElementById("searchForm");
+const results = document.getElementById("results");
+const resultCards = document.getElementById("resultCards");
+const message = document.getElementById("message");
+const filterSummary = document.getElementById("filterSummary");
 
-const platforms = {
-
-  amazon: {
-    name: "Amazon",
-    url: q => "https://www.amazon.in/s?k=" + encodeURIComponent(q)
-  },
-
-  flipkart: {
-    name: "Flipkart",
-    url: q => "https://www.flipkart.com/search?q=" + encodeURIComponent(q)
-  },
-
-  myntra: {
-    name: "Myntra",
-    url: q => "https://www.myntra.com/search?q=" + encodeURIComponent(q)
-  },
-
-  meesho: {
-    name: "Meesho",
-    url: q => "https://www.meesho.com/search?q=" + encodeURIComponent(q)
-  }
-
+const platformUrls = {
+  Amazon: "https://www.amazon.in/s?k=",
+  Flipkart: "https://www.flipkart.com/search?q=",
+  Myntra: "https://www.myntra.com/search?q=",
+  Meesho: "https://www.meesho.com/search?q="
 };
 
-document.getElementById("searchForm").addEventListener("submit", function(event) {
-
+form.addEventListener("submit", function(event) {
   event.preventDefault();
 
-  const query = document.getElementById("search").value.trim();
+  message.textContent = "";
+  resultCards.innerHTML = "";
 
-  const selected = document.getElementById("platform").value;
+  const product = document.getElementById("product").value.trim();
 
-  const results = document.getElementById("results");
+  const minPrice = document.getElementById("minPrice").value;
+  const maxPrice = document.getElementById("maxPrice").value;
 
-  results.replaceChildren();
+  if (
+    (minPrice && Number(minPrice) < 0) ||
+    (maxPrice && Number(maxPrice) < 0)
+  ) {
+    message.textContent = "Please enter valid prices.";
+    return;
+  }
 
-  if (!query) return;
+  if (
+    minPrice !== "" &&
+    maxPrice !== "" &&
+    Number(minPrice) > Number(maxPrice)
+  ) {
+    message.textContent =
+      "Minimum price cannot be greater than maximum price.";
+    return;
+  }
 
-  const selectedPlatforms = selected === "all"
-    ? Object.keys(platforms)
-    : [selected];
+  const selectedPlatforms = [
+    ...document.querySelectorAll('input[name="platform"]:checked')
+  ].map(input => input.value);
 
-  selectedPlatforms.forEach(key => {
+  if (selectedPlatforms.length === 0) {
+    message.textContent = "Please select at least one platform.";
+    return;
+  }
 
-    const store = platforms[key];
+  const filterFields = [
+    ["Category", "category"],
+    ["Brand", "brand"],
+    ["Rating", "rating"],
+    ["Gender", "gender"],
+    ["Colour", "colour"],
+    ["Size", "size"],
+    ["Discount", "discount"],
+    ["Availability", "availability"],
+    ["Delivery", "delivery"],
+    ["Condition", "condition"],
+    ["Sort", "sort"]
+  ];
 
-    const card = document.createElement("div");
-    card.className = "store";
+  const terms = [product];
+  const applied = [];
 
-    const title = document.createElement("h3");
-    title.textContent = store.name;
+  filterFields.forEach(([label, id]) => {
+    const value = document.getElementById(id).value;
 
-    const description = document.createElement("p");
-    description.textContent = "Search for: " + query;
-
-    const link = document.createElement("a");
-
-    link.href = store.url(query);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Search on " + store.name;
-
-    card.append(title, description, link);
-
-    results.appendChild(card);
-
+    if (value) {
+      terms.push(value);
+      applied.push(label + ": " + value);
+    }
   });
 
+  if (minPrice) {
+    terms.push("minimum price " + minPrice + " rupees");
+    applied.push("Minimum price: ₹" + minPrice);
+  }
+
+  if (maxPrice) {
+    terms.push("maximum price " + maxPrice + " rupees");
+    applied.push("Maximum price: ₹" + maxPrice);
+  }
+
+  const query = terms.join(" ");
+
+  filterSummary.textContent = applied.length
+    ? "Your selected preferences: " + applied.join(" | ")
+    : "No additional filters selected.";
+
+  selectedPlatforms.forEach(platform => {
+    const card = document.createElement("div");
+    card.className = "result-card";
+
+    const details = document.createElement("div");
+
+    const heading = document.createElement("h3");
+    heading.textContent = platform;
+
+    const description = document.createElement("p");
+    description.textContent = "Search for: " + product;
+
+    details.appendChild(heading);
+    details.appendChild(description);
+
+    const link = document.createElement("a");
+    link.href = platformUrls[platform] + encodeURIComponent(query);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Search on " + platform;
+
+    card.appendChild(details);
+    card.appendChild(link);
+
+    resultCards.appendChild(card);
+  });
+
+  results.hidden = false;
+  results.scrollIntoView({ behavior: "smooth" });
 });
 
+form.addEventListener("reset", function() {
+  results.hidden = true;
+  resultCards.innerHTML = "";
+  message.textContent = "";
+  filterSummary.textContent = "";
+});
 </script>
+
+<footer>
+<p>© 2026 PRICEPILOT. Shop smarter.</p>
+</footer>
 
 </body>
 </html>

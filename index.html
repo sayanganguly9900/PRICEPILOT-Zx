@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="vCgcbZuQIWJE3gtvSDtaE4towz1wpV_ffRwyDOiMmKA">
-
 <title>PRICEPILOT - Smart Shopping Search</title>
 <meta name="description" content="Search products across Amazon, Flipkart, Myntra and Meesho with PRICEPILOT.">
 
@@ -20,10 +19,7 @@ body {
   color: #172033;
 }
 
-.container {
-  max-width: 900px;
-  margin: auto;
-}
+.container { max-width: 900px; margin: auto; }
 
 header {
   text-align: center;
@@ -171,7 +167,10 @@ button {
   .grid { grid-template-columns: 1fr; }
   header h1 { font-size: 32px; }
   .panel { padding: 15px; }
-  .result-card { align-items: flex-start; flex-direction: column; }
+  .result-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
   .buttons { flex-direction: column; }
 }
 </style>
@@ -405,6 +404,7 @@ button {
 <h2>Choose Shopping Platforms</h2>
 
 <div class="platforms">
+
 <label class="platform-option">
 <input type="checkbox" name="platform" value="Amazon" checked>
 Amazon
@@ -424,6 +424,7 @@ Myntra
 <input type="checkbox" name="platform" value="Meesho" checked>
 Meesho
 </label>
+
 </div>
 
 <div class="buttons">
@@ -443,36 +444,32 @@ Meesho
 </section>
 
 <p class="note">
-PRICEPILOT currently opens searches on selected shopping platforms.
-Search filters are added to search terms, but retailer websites may not
-apply every filter. Live prices, ratings, stock and discounts are not
-independently verified yet.
+PRICEPILOT sends searches through its Cloudflare backend.
+Retailer websites may not apply every search filter.
+Live prices, ratings, stock and discounts are not independently
+verified yet.
 </p>
 
 </div>
 
 <script>
+const API_URL =
+  "https://restless-unit-41b3.sayan-ganguly9900.workers.dev/api/search";
+
 const form = document.getElementById("searchForm");
 const results = document.getElementById("results");
 const resultCards = document.getElementById("resultCards");
 const message = document.getElementById("message");
 const filterSummary = document.getElementById("filterSummary");
 
-const platformUrls = {
-  Amazon: "https://www.amazon.in/s?k=",
-  Flipkart: "https://www.flipkart.com/search?q=",
-  Myntra: "https://www.myntra.com/search?q=",
-  Meesho: "https://www.meesho.com/search?q="
-};
-
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   message.textContent = "";
   resultCards.innerHTML = "";
+  results.hidden = true;
 
   const product = document.getElementById("product").value.trim();
-
   const minPrice = document.getElementById("minPrice").value;
   const maxPrice = document.getElementById("maxPrice").value;
 
@@ -545,35 +542,65 @@ form.addEventListener("submit", function(event) {
     ? "Your selected preferences: " + applied.join(" | ")
     : "No additional filters selected.";
 
-  selectedPlatforms.forEach(platform => {
-    const card = document.createElement("div");
-    card.className = "result-card";
+  const searchButton = form.querySelector(".search-button");
+  searchButton.disabled = true;
+  searchButton.textContent = "Searching...";
 
-    const details = document.createElement("div");
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        query: query,
+        platforms: selectedPlatforms
+      })
+    });
 
-    const heading = document.createElement("h3");
-    heading.textContent = platform;
+    const data = await response.json();
 
-    const description = document.createElement("p");
-    description.textContent = "Search for: " + product;
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Search failed.");
+    }
 
-    details.appendChild(heading);
-    details.appendChild(description);
+    data.results.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "result-card";
 
-    const link = document.createElement("a");
-    link.href = platformUrls[platform] + encodeURIComponent(query);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Search on " + platform;
+      const details = document.createElement("div");
 
-    card.appendChild(details);
-    card.appendChild(link);
+      const heading = document.createElement("h3");
+      heading.textContent = item.platform;
 
-    resultCards.appendChild(card);
-  });
+      const description = document.createElement("p");
+      description.textContent = "Search for: " + product;
 
-  results.hidden = false;
-  results.scrollIntoView({ behavior: "smooth" });
+      details.appendChild(heading);
+      details.appendChild(description);
+
+      const link = document.createElement("a");
+      link.href = item.searchUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Search on " + item.platform;
+
+      card.appendChild(details);
+      card.appendChild(link);
+      resultCards.appendChild(card);
+    });
+
+    results.hidden = false;
+    results.scrollIntoView({ behavior: "smooth" });
+
+  } catch (error) {
+    console.error("PRICEPILOT search error:", error);
+    message.textContent =
+      "Could not connect to PRICEPILOT. Please try again.";
+  } finally {
+    searchButton.disabled = false;
+    searchButton.textContent = "Search Products";
+  }
 });
 
 form.addEventListener("reset", function() {
